@@ -1,0 +1,10 @@
+.frame.fig{width:960px;height:540px;padding:34px 44px}
+.fig h2{font:700 27px/1.15 Inter;letter-spacing:-.02em;margin:10px 0 4px}
+.fig .lead{font:400 15px Inter;color:var(--text-secondary)}
+.chart{position:absolute;left:44px;right:44px;top:132px;bottom:98px}
+.foot{position:absolute;left:44px;bottom:22px}
+.col{position:absolute;bottom:0;width:44px;border-radius:5px 5px 0 0}
+.val{position:absolute;font:600 15px 'JetBrains Mono';color:var(--text-primary);text-align:center;width:80px}
+.lab{position:absolute;bottom:-26px;font:500 12.5px 'JetBrains Mono';color:var(--text-secondary);text-align:center;width:80px}
+.base{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+:root{--ok:#00a888;--warn:#e76624;--hit:#ef4b55}

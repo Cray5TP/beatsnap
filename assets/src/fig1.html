@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="figs.css"></head><body>
+<div class="frame fig"><div class="eyebrow">MEASURED · SYNTHETIC AUDIO · 18 tracks per tempo (9 conditions x 2 seeds)</div>
+<h2>Tempo is right from 94 BPM up; 72.5 and 83 BPM get doubled</h2>
+<div class="lead">Share of tracks where the BPM is within 2% of the truth, by true tempo. The misses are all 2x (octave) errors.</div>
+<div class="chart" id="c"></div><div class="foot">default search range 70-180 BPM · python analysis/bench.py</div></div>
+<script src="data.js"></script><script>
+const per={};for(const c of Object.values(R.conditions)){for(const b of R.bpms)per[b]=(per[b]||0)+0;for(const [b] of c.octave_cases)per[b]=(per[b]||0)+1}
+const n=Object.values(R.conditions).length*R.seeds.length, W=872, step=W/R.bpms.length, H=290;
+let h='<div class="base"></div>';
+R.bpms.forEach((b,i)=>{const ok=(n-(per[b]||0))/n, x=i*step+(step-44)/2;
+ h+=`<div class="col" style="left:${x}px;height:${H*ok}px;background:${ok==1?'var(--ok)':'var(--warn)'}"></div>
+ <div class="val" style="left:${x-18}px;bottom:${H*ok+6}px">${Math.round(ok*100)}%</div><div class="lab" style="left:${x-18}px">${b}</div>`});
+document.getElementById('c').innerHTML=h;
+</script></body></html>

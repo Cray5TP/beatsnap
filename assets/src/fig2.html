@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="figs.css">
+<style>.row{position:absolute;left:0;right:0;height:26px;display:flex;align-items:center;font:500 13px 'JetBrains Mono'}
+.row .n{width:190px;color:var(--text-secondary)}.row .bar{height:16px;border-radius:3px;background:var(--ok)}.row .v{margin-left:10px;color:var(--text-primary)}</style></head><body>
+<div class="frame fig"><div class="eyebrow">MEASURED · SYNTHETIC AUDIO · tolerance +-50 ms</div>
+<h2>Onsets are found, and they come out ~6-9 ms late</h2>
+<div class="lead">Median (detected - true) onset time per condition. Mean F1 is shown on the right; it is 0.999-1.000 everywhere.</div>
+<div class="chart" id="c"></div><div class="foot">28 tracks x 24 s per condition · lateness grows as noise rises</div></div>
+<script src="data.js"></script><script>
+let h='';const cs=Object.entries(R.conditions), sc=520/10;
+cs.forEach(([k,c],i)=>{h+=`<div class="row" style="top:${i*31}px"><span class="n">${k}</span><div class="bar" style="width:${c.onset_bias_ms_median*sc}px"></div><span class="v">${c.onset_bias_ms_median.toFixed(1)} ms</span><span class="v" style="margin-left:auto;color:var(--text-secondary)">F1 ${c.f1_mean.toFixed(3)}</span></div>`});
+document.getElementById('c').innerHTML=h;
+</script></body></html>

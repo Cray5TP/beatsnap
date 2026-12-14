@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>.frame{width:1280px;height:720px;padding:50px 64px}
+h2{font:700 38px/1.1 Inter;letter-spacing:-.025em;margin:14px 0 8px}.lead{font:400 18px Inter;color:var(--text-secondary)}
+.tbl{margin-top:34px}.r{display:grid;grid-template-columns:230px 1fr 90px 100px;gap:18px;align-items:center;height:40px;font:500 15px 'JetBrains Mono'}
+.r.h{color:var(--text-tertiary);font-size:12.5px;height:26px}.r .n{color:var(--text-primary)}.r .m{color:var(--text-secondary);text-align:right}
+.stack{display:flex;height:22px;gap:2px}.stack div{border-radius:4px;font:600 12px 'JetBrains Mono';color:#0b0c0e;display:flex;align-items:center;padding-left:8px;white-space:nowrap}
+.legend{display:flex;gap:22px;margin-top:18px;font:500 13px 'JetBrains Mono';color:var(--text-secondary)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.foot{position:absolute;left:64px;bottom:26px}</style></head><body><div class="frame">
+<div class="eyebrow">MEASURED · SYNTHETIC AUDIO generated in code, known ground truth</div>
+<h2 id="t"></h2><div class="lead">BPM correct = within 2% of the truth. Octave = 2x or 0.5x. Onset F1 counts a hit if it is within +-50 ms.</div>
+<div class="tbl" id="tb"></div>
+<div class="legend"><span><i style="background:var(--haiku)"></i>BPM exact</span><span><i style="background:var(--sonnet)"></i>octave error (2x)</span></div>
+<div class="foot">28 tracks x 24 s per condition (14 tempos 72.5-176 BPM x 2 seeds) · python analysis/bench.py</div></div>
+<script src="data.js"></script><script>
+const S=R.summary;document.getElementById('t').textContent=`BPM right on ${S.exact} of ${S.tracks} tracks, onset F1 ${S.f1_min.toFixed(3)}-${S.f1_max.toFixed(3)}`;
+let h='<div class="r h"><span>condition</span><span>BPM result (28 tracks)</span><span class="m">onset F1</span><span class="m">bias</span></div>';
+for(const [k,c] of Object.entries(R.conditions))h+=`<div class="r"><span class="n">${k}</span><div class="stack"><div style="background:var(--haiku);width:${c.exact/28*100*0.62}%">${c.exact}</div>${c.octave?`<div style="background:var(--sonnet);width:${c.octave/28*100*0.62}%">${c.octave}</div>`:''}</div><span class="m">${c.f1_mean.toFixed(3)}</span><span class="m">${c.onset_bias_ms_median.toFixed(1)} ms</span></div>`;
+document.getElementById('tb').innerHTML=h;
+</script></body></html>

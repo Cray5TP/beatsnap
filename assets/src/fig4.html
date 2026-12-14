@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="figs.css"></head><body>
+<div class="frame fig"><div class="eyebrow">MEASURED · median of 3-5 runs · analysis only (audio already in memory)</div>
+<h2 id="t"></h2>
+<div class="lead">Seconds of CPU per minute of audio, for tracks of 1, 2 and 5 minutes. It stays flat, so cost grows linearly with length.</div>
+<div class="chart" id="c"></div><div class="foot" id="f"></div></div>
+<script src="data.js"></script><script>
+const ks=Object.keys(R.runtime),v=ks.map(k=>R.runtime[k].analyze_s_per_audio_minute),mx=Math.max(...v)*1.5;
+document.getElementById('t').textContent=`About ${(60/Math.max(...v)).toFixed(0)}x real time: ${Math.min(...v).toFixed(2)}-${Math.max(...v).toFixed(2)} s per audio minute`;
+document.getElementById('f').textContent=R.machine+' · numpy '+R.numpy+' · scipy '+R.scipy+' · Python '+R.python;
+let h='<div class="base"></div>';
+ks.forEach((k,i)=>{const x=170+i*230,ht=280*v[i]/mx;
+ h+=`<div class="col" style="left:${x}px;width:110px;height:${ht}px;background:var(--ok)"></div>
+ <div class="val" style="left:${x-5}px;bottom:${ht+6}px;width:130px">${v[i].toFixed(2)} s/min<br><span style="font-weight:400;font-size:12px;color:var(--text-secondary)">${R.runtime[k].analyze_s_median.toFixed(2)} s total</span></div><div class="lab" style="left:${x-5}px;width:120px">${k} min track</div>`});
+document.getElementById('c').innerHTML=h;
+</script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+h1{font:800 60px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--fable));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:36px 36px 30px;position:relative}
+.stat .big{font:700 84px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter;color:var(--text-primary)}
+.stat .note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:18px}
+.row{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:5px}.row b{color:var(--text-primary);font-weight:500}
+.bar{height:14px;border-radius:4px}.bars{margin-top:22px;display:grid;gap:10px}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div><div class="eyebrow">beatsnap · numpy + scipy only</div>
+<h1>Cut <em>2 frames</em><br>before the beat,<br>frame-exact.</h1>
+<p class="sub">Finds onsets, BPM and the beat grid, picks the 3-5 hits worth cutting on, and snaps cut frames to them. No librosa.</p>
+<div class="chips"><span class="chip">onsets</span><span class="chip">BPM</span><span class="chip">beat grid</span><span class="chip">cut frames <small>JSON + plot</small></span></div></div>
+<div class="card stat"><span class="badge">MEASURED</span><div class="eyebrow" id="e"></div>
+<div class="big" id="b"></div><div class="lbl">picked hits within 25 ms of a true drum onset</div>
+<div class="bars"><div><div class="row"><span>hit on the exact frame</span><b id="x"></b></div><div class="bar" id="bx" style="background:var(--haiku)"></div></div>
+<div><div class="row"><span>hit within 1 frame</span><b id="y"></b></div><div class="bar" style="background:var(--fable);width:100%"></div></div></div>
+<div class="note" id="n"></div></div></div>
+<script src="data.js"></script><script>
+const S=R.summary;document.getElementById('e').textContent=`${S.tracks} synthetic tracks · ${S.audio_minutes.toFixed(0)} min`;
+document.getElementById('b').textContent=`${S.picks_within_25ms}/${S.picks}`;
+document.getElementById('x').textContent=`${S.pick_frame_exact} (${(100*S.pick_frame_exact/S.picks).toFixed(0)}%)`;
+document.getElementById('bx').style.width=(100*S.pick_frame_exact/S.picks)+'%';
+document.getElementById('y').textContent=`${S.pick_frame_within1} (100%)`;
+document.getElementById('n').innerHTML=`30 fps, generated drum loops with known truth. Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/bench.py</span>`;
+</script></body></html>

@@ -1,0 +1,388 @@
+{
+ "date": "2026-12-14",
+ "python": "3.12.8",
+ "numpy": "2.4.6",
+ "scipy": "1.18.1",
+ "machine": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+ "os": "Windows-11-10.0.26300-SP0",
+ "track_seconds": 24.0,
+ "bpms": [
+  72.5,
+  83,
+  94.3,
+  100,
+  108.7,
+  117,
+  123.4,
+  128,
+  135.2,
+  144,
+  152.6,
+  161,
+  169.8,
+  176
+ ],
+ "seeds": [
+  1,
+  2
+ ],
+ "tolerance_ms": 50,
+ "conditions": {
+  "clean": {
+   "n": 28,
+   "exact": 24,
+   "octave": 4,
+   "other": 0,
+   "f1_mean": 1.0,
+   "precision_mean": 1.0,
+   "recall_mean": 1.0,
+   "onset_bias_ms_median": 5.932339355308236,
+   "picks": 112,
+   "picks_within_25ms": 112,
+   "pick_frame_exact": 95,
+   "pick_frame_within1": 112,
+   "cut_is_hit_minus_lead": true,
+   "octave_cases": [
+    [
+     72.5,
+     145.01
+    ],
+    [
+     72.5,
+     145.01
+    ],
+    [
+     83,
+     166.01
+    ],
+    [
+     83,
+     166.01
+    ]
+   ],
+   "pick_frame_off_hist": {
+    "0": 95,
+    "1": 17
+   }
+  },
+  "clean_halftime": {
+   "n": 28,
+   "exact": 24,
+   "octave": 4,
+   "other": 0,
+   "f1_mean": 1.0,
+   "precision_mean": 1.0,
+   "recall_mean": 1.0,
+   "onset_bias_ms_median": 5.857734608140319,
+   "picks": 112,
+   "picks_within_25ms": 112,
+   "pick_frame_exact": 104,
+   "pick_frame_within1": 112,
+   "cut_is_hit_minus_lead": true,
+   "octave_cases": [
+    [
+     72.5,
+     145.01
+    ],
+    [
+     72.5,
+     145.01
+    ],
+    [
+     83,
+     166.01
+    ],
+    [
+     83,
+     166.01
+    ]
+   ],
+   "pick_frame_off_hist": {
+    "0": 104,
+    "1": 8
+   }
+  },
+  "hats_only": {
+   "n": 28,
+   "exact": 24,
+   "octave": 4,
+   "other": 0,
+   "f1_mean": 1.0,
+   "precision_mean": 1.0,
+   "recall_mean": 1.0,
+   "onset_bias_ms_median": 5.590160097197483,
+   "picks": 112,
+   "picks_within_25ms": 112,
+   "pick_frame_exact": 93,
+   "pick_frame_within1": 112,
+   "cut_is_hit_minus_lead": true,
+   "octave_cases": [
+    [
+     72.5,
+     145.01
+    ],
+    [
+     72.5,
+     145.01
+    ],
+    [
+     83,
+     166.01
+    ],
+    [
+     83,
+     166.01
+    ]
+   ],
+   "pick_frame_off_hist": {
+    "0": 93,
+    "1": 19
+   }
+  },
+  "noise_20dB": {
+   "n": 28,
+   "exact": 24,
+   "octave": 4,
+   "other": 0,
+   "f1_mean": 1.0,
+   "precision_mean": 1.0,
+   "recall_mean": 1.0,
+   "onset_bias_ms_median": 6.369335789348979,
+   "picks": 112,
+   "picks_within_25ms": 112,
+   "pick_frame_exact": 94,
+   "pick_frame_within1": 112,
+   "cut_is_hit_minus_lead": true,
+   "octave_cases": [
+    [
+     72.5,
+     145.01
+    ],
+    [
+     72.5,
+     145.01
+    ],
+    [
+     83,
+     166.01
+    ],
+    [
+     83,
+     166.01
+    ]
+   ],
+   "pick_frame_off_hist": {
+    "0": 94,
+    "1": 18
+   }
+  },
+  "noise_10dB": {
+   "n": 28,
+   "exact": 24,
+   "octave": 4,
+   "other": 0,
+   "f1_mean": 1.0,
+   "precision_mean": 1.0,
+   "recall_mean": 1.0,
+   "onset_bias_ms_median": 7.424252570300771,
+   "picks": 112,
+   "picks_within_25ms": 112,
+   "pick_frame_exact": 92,
+   "pick_frame_within1": 112,
+   "cut_is_hit_minus_lead": true,
+   "octave_cases": [
+    [
+     72.5,
+     145.01
+    ],
+    [
+     72.5,
+     145.01
+    ],
+    [
+     83,
+     166.01
+    ],
+    [
+     83,
+     166.01
+    ]
+   ],
+   "pick_frame_off_hist": {
+    "0": 92,
+    "1": 20
+   }
+  },
+  "noise_0dB": {
+   "n": 28,
+   "exact": 24,
+   "octave": 4,
+   "other": 0,
+   "f1_mean": 0.9994590580659141,
+   "precision_mean": 1.0,
+   "recall_mean": 0.9989240943918032,
+   "onset_bias_ms_median": 8.62474665608265,
+   "picks": 112,
+   "picks_within_25ms": 112,
+   "pick_frame_exact": 84,
+   "pick_frame_within1": 112,
+   "cut_is_hit_minus_lead": true,
+   "octave_cases": [
+    [
+     72.5,
+     145.01
+    ],
+    [
+     72.5,
+     145.01
+    ],
+    [
+     83,
+     166.01
+    ],
+    [
+     83,
+     166.01
+    ]
+   ],
+   "pick_frame_off_hist": {
+    "0": 84,
+    "1": 28
+   }
+  },
+  "noise_10dB_halftime": {
+   "n": 28,
+   "exact": 24,
+   "octave": 4,
+   "other": 0,
+   "f1_mean": 1.0,
+   "precision_mean": 1.0,
+   "recall_mean": 1.0,
+   "onset_bias_ms_median": 6.98100184594086,
+   "picks": 112,
+   "picks_within_25ms": 112,
+   "pick_frame_exact": 101,
+   "pick_frame_within1": 112,
+   "cut_is_hit_minus_lead": true,
+   "octave_cases": [
+    [
+     72.5,
+     145.01
+    ],
+    [
+     72.5,
+     145.01
+    ],
+    [
+     83,
+     166.01
+    ],
+    [
+     83,
+     166.01
+    ]
+   ],
+   "pick_frame_off_hist": {
+    "0": 101,
+    "1": 11
+   }
+  },
+  "swing_triplet": {
+   "n": 28,
+   "exact": 26,
+   "octave": 2,
+   "other": 0,
+   "f1_mean": 1.0,
+   "precision_mean": 1.0,
+   "recall_mean": 1.0,
+   "onset_bias_ms_median": 5.899254676626886,
+   "picks": 112,
+   "picks_within_25ms": 112,
+   "pick_frame_exact": 94,
+   "pick_frame_within1": 112,
+   "cut_is_hit_minus_lead": true,
+   "octave_cases": [
+    [
+     72.5,
+     145.04
+    ],
+    [
+     72.5,
+     145.03
+    ]
+   ],
+   "pick_frame_off_hist": {
+    "0": 94,
+    "1": 18
+   }
+  },
+  "jitter_10ms": {
+   "n": 28,
+   "exact": 26,
+   "octave": 2,
+   "other": 0,
+   "f1_mean": 1.0,
+   "precision_mean": 1.0,
+   "recall_mean": 1.0,
+   "onset_bias_ms_median": 5.893036762818271,
+   "picks": 112,
+   "picks_within_25ms": 112,
+   "pick_frame_exact": 97,
+   "pick_frame_within1": 112,
+   "cut_is_hit_minus_lead": true,
+   "octave_cases": [
+    [
+     72.5,
+     145.01
+    ],
+    [
+     72.5,
+     145.01
+    ]
+   ],
+   "pick_frame_off_hist": {
+    "0": 97,
+    "1": 15
+   }
+  }
+ },
+ "runtime": {
+  "1": {
+   "audio_seconds": 60,
+   "reps": 5,
+   "analyze_s_median": 0.22798429999966174,
+   "plan_from_wav_s_median": 0.27061969999340363,
+   "analyze_s_per_audio_minute": 0.22798429999966174,
+   "plan_from_wav_s_per_audio_minute": 0.27061969999340363
+  },
+  "2": {
+   "audio_seconds": 120,
+   "reps": 3,
+   "analyze_s_median": 0.4580900000000838,
+   "plan_from_wav_s_median": 0.5619717999943532,
+   "analyze_s_per_audio_minute": 0.2290450000000419,
+   "plan_from_wav_s_per_audio_minute": 0.2809858999971766
+  },
+  "5": {
+   "audio_seconds": 300,
+   "reps": 3,
+   "analyze_s_median": 1.0601308000041172,
+   "plan_from_wav_s_median": 0.9618362999899546,
+   "analyze_s_per_audio_minute": 0.21202616000082344,
+   "plan_from_wav_s_per_audio_minute": 0.19236725999799092
+  }
+ },
+ "summary": {
+  "tracks": 252,
+  "exact": 220,
+  "octave": 32,
+  "other": 0,
+  "picks": 1008,
+  "picks_within_25ms": 1008,
+  "pick_frame_exact": 854,
+  "pick_frame_within1": 1008,
+  "f1_min": 0.9994590580659141,
+  "f1_max": 1.0,
+  "audio_minutes": 100.8
+ }
+}
