@@ -26,6 +26,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="온셋이 나타나고, 박 격자가 깔리고, 히트 4개를 고르고, 컷이 히트보다 2프레임 앞에 놓이고, JSON이 나와요" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 가상의 16초 드럼 루프를 그냥 파형으로 본 모습, 오른쪽은 같은 소리에 `beatsnap plan`을 돌린 실제 그림과 글(BPM, 타격 지점, 고른 컷 위치)이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
+
 ## 🤔 왜 만들었나요
 
 릴스나 쇼츠를 음악에 맞춰 자를 때 모든 컷을 박에 맞출 필요는 없어요. 큰 히트 3~5개만 프레임 단위로 맞추고, 화면 전환은 소리보다 **1~3프레임 앞**에 두는 게 편집 관례예요(조금 일찍 오는 컷은 맞게 느껴지고, 늦으면 어긋나 보여요). 귀로 하면 느려요. `librosa`가 박을 찾아 주지만 설치가 더 무겁고, 히트를 골라 주거나 프레임 번호를 주지는 않아요.

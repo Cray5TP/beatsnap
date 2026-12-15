@@ -26,6 +26,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="onsets appear, the beat grid is laid over them, four hits are picked, the cut sits 2 frames before each hit, JSON comes out" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: a synthetic 16 s drum loop as a plain waveform. Right: the real `beatsnap plan` picture and text for the same audio (BPM, onsets, chosen cut points). Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 When you cut a Reel or a short to music you do not want every cut on the beat. You want 3 to 5 big hits landed frame-exact, with the picture change **1 to 3 frames before** the sound (the usual editing convention: a cut that lands slightly early feels in sync, a late one feels off). Doing that by ear is slow. `librosa` can find the beats, but it is a heavier install and it does not pick the hits or give you frame numbers.
