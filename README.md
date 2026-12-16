@@ -26,6 +26,10 @@
 
 <p align="center"><img src="assets/flow.gif" alt="onsets appear, the beat grid is laid over them, four hits are picked, the cut sits 2 frames before each hit, JSON comes out" width="88%"></p>
 
+## 🌱 New here?
+
+When you edit a video to music, the picture should change right when a drum hits, or it feels off. Finding those hits by ear and counting frames is slow. beatsnap listens to a song file, finds the strong drum hits and the tempo, and tells your editor which frame to cut on. It is for anyone cutting short videos or Reels to music. The headline "1,008 of 1,008" means every hit the tool picked was within 25 thousandths of a second of a real drum hit in the test songs, which is about the length of one frame. Careful: the test songs were computer-made drum loops, so real music may score lower.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -88,6 +92,8 @@ Conditions: clean 4-on-the-floor; half-time (kick on 1, snare on 3, the tempo-oc
 
 Machine: AMD64 Family 25 Model 97 (Windows 11), Python 3.12.8, numpy 2.4.6, scipy 1.18.1, run on 2026-12-14. Timing covers the analysis only, not decoding. Halving: no case in 252 was off by 0.5x.
 
+**How to read the numbers:** "hits within 25 ms" and "onset F1" should be as close to all (1,008 / 1,008) and 1.000 as possible; lower means picks that land away from the real hit. For BPM, "right" means within 2% of the real tempo, so 220 / 252 is good but not perfect, and the 32 misses show the tool reporting double speed for slow songs (see Limits). For speed, lower seconds per minute of audio is better; 0.23 s means a 3-minute song is analysed in under a second. One frame at 30 fps is about 33 ms, so "one frame late" is a small, usually acceptable error.
+
 ## ⚙️ How it works
 
 1. **Onsets.** STFT (1024 window, hop 128 at 22.05 kHz), spectral flux of the log magnitude, once over all bands and once below 150 Hz (kicks). Peaks above a moving average, with parabolic interpolation for sub-step timing.
@@ -105,6 +111,29 @@ Machine: AMD64 Family 25 Model 97 (Windows 11), Python 3.12.8, numpy 2.4.6, scip
 - `check` (render verification, needs ffmpeg) has no automated test or benchmark here.
 - The plot uses Pillow's built-in font.
 - Alternatives: for real music with changing tempo, a trained model such as [Beat This!](https://github.com/CPJKU/beat_this) gives better beat tracking; `beatsnap` is for a small dependency footprint and for frame numbers.
+
+## 📖 Words used here
+
+- **Onset:** the moment a new sound starts, such as a drum hit.
+- **Beat / downbeat / bar:** a beat is one steady pulse you tap your foot to. A bar is a group of beats (here 4), and the downbeat is the first beat of each bar.
+- **BPM:** beats per minute, the tempo. 120 BPM is two beats per second.
+- **Beat grid:** the evenly spaced beat times laid over the song.
+- **Kick:** the low, deep drum (bass drum). Its hits are usually the best ones to cut on.
+- **Frame / fps:** a video is a series of still pictures called frames. 30 fps means 30 per second, so one frame lasts about 33 ms.
+- **ms (millisecond):** a thousandth of a second.
+- **Hit frame / cut frame / lead:** the hit frame is the frame where the sound happens; the cut frame is where the picture changes, set `lead` frames earlier (2 by default in the examples) because a slightly early cut feels in sync.
+- **Half-time / 2x error ("tempo octave"):** when a tool reports double or half of the real tempo, for example 166 instead of 83 BPM.
+- **F1:** a score from 0 to 1 that is high only when a tool both finds the real hits and does not invent false ones. 1.000 is perfect.
+- **SNR / dB:** how loud the music is compared with the noise. 20 dB is quiet noise, 0 dB means noise as loud as the music. dB is the unit for loudness.
+- **Jitter / swing / hi-hat / snare:** jitter is small random timing mistakes; swing is a bouncy, uneven rhythm; hi-hat and snare are parts of a drum kit.
+- **Synthetic audio:** sound made by code instead of recorded, so the correct answer is known for sure.
+- **Ground truth:** the known right answer used to grade the tool.
+- **STFT / spectral flux / autocorrelation:** ways to turn sound into numbers. STFT shows which pitches are present over time, spectral flux measures how fast that changes (a hit is a sudden change), and autocorrelation finds repeating patterns, which gives the tempo.
+- **Hz / kHz:** pitch units. Low numbers are deep sounds; 150 Hz and below is where the kick lives. 22.05 kHz is how many sound samples are stored per second.
+- **numpy / scipy / librosa / Pillow / ffmpeg:** numpy and scipy are Python maths libraries (the only things beatsnap needs); librosa is a larger music-analysis library; Pillow draws the picture; ffmpeg converts audio and video files such as mp3 and mp4.
+- **WAV / JSON / CLI / PATH:** WAV is an uncompressed sound file; JSON is a plain text file of data that other programs can read; a CLI is a tool used by typing commands; PATH is the list of folders where the computer looks for programs.
+- **Beat This!:** a trained AI model for beat tracking, mentioned as an alternative for real music.
+- **MIT:** a licence that lets you use and change the code freely.
 
 ## ⭐ If this helped
 
