@@ -3,14 +3,18 @@
     python analysis/before_after.py
 """
 import os
+import sys
 from PIL import Image, ImageDraw, ImageFont
 
 BG, PANEL, FG, DIM = (22, 24, 29), (13, 17, 23), (201, 209, 217), (125, 133, 144)
 RED, GREEN, AMBER = (255, 123, 114), (126, 231, 135), (240, 190, 90)
+KO = "--ko" in sys.argv  # Korean twin: python analysis/before_after.py --ko -> before-after.ko.png
 W, M, PW = 1600, 20, 770  # image width, margin, panel width
 
 
 def font(size, mono=True, extra=None):
+    if KO and not mono:
+        extra = ["malgun.ttf", "NanumGothic.ttf", "NotoSansCJK-Regular.ttc"]
     names = extra or (["consola.ttf", "DejaVuSansMono.ttf", "LiberationMono-Regular.ttf", "Menlo.ttc"] if mono
              else ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf", "Helvetica.ttc"])
     for n in names:
@@ -82,7 +86,7 @@ def compose(before, after, cap_b, cap_a, out):
     H = M + 44 + ph + 14 + 24 * max(len(c) for c in caps) + M
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    for i, (p, label, col, cap) in enumerate(zip(panels, ("Before", "After"), (RED, GREEN), caps)):
+    for i, (p, label, col, cap) in enumerate(zip(panels, (("이전", "이후") if KO else ("Before", "After")), (RED, GREEN), caps)):
         x = M + i * (PW + M)
         d.text((x, M), label, font=lf, fill=col)
         img.paste(p, (x, M + 44))
@@ -148,6 +152,6 @@ for s in strips:
     after.paste(s, (0, y0)); y0 += s.height + 8
 after.paste(txt, (0, y0))
 compose(before, after,
-        "A synthetic 16 s drum loop (126 BPM, noise, 4 ms jitter) as a plain waveform, split in two halves. Which peaks are the beat, and where is the bar line?",
-        "Real output of beatsnap plan on that audio, same halves: BPM found, every onset, and the chosen cut points with their frame numbers (red = hit, orange = cut, purple = downbeat).",
-        str(ROOT / "assets" / "before-after.png"))
+        "합성 16초 드럼 루프(126 BPM, 잡음, 4 ms 지터)를 평범한 파형으로 두 줄로 나눠 보여 줘요. 어느 봉우리가 박자이고 마디선은 어디일까요?" if KO else "A synthetic 16 s drum loop (126 BPM, noise, 4 ms jitter) as a plain waveform, split in two halves. Which peaks are the beat, and where is the bar line?",
+        "그 오디오에 beatsnap plan을 돌린 실제 결과예요(같은 두 줄): 찾은 BPM, 모든 온셋, 프레임 번호가 붙은 컷 지점이에요(빨강 = 타격, 주황 = 컷, 보라 = 마디 첫 박)." if KO else "Real output of beatsnap plan on that audio, same halves: BPM found, every onset, and the chosen cut points with their frame numbers (red = hit, orange = cut, purple = downbeat).",
+        str(ROOT / "assets" / ("before-after.ko.png" if KO else "before-after.png")))

@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="beatsnap: 비트보다 2프레임 앞에서 컷, 프레임 단위로 정확하게. 고른 히트 1008개 중 1008개가 실제 드럼 온셋과 25 ms 안" width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="beatsnap: 비트보다 2프레임 앞에서 컷, 프레임 단위로 정확하게. 고른 히트 1008개 중 1008개가 실제 드럼 온셋과 25 ms 안" width="100%"></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
@@ -22,13 +22,13 @@
 
 <p align="center"><a href="README.md#-install">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="합성 음원 9가지 조건의 BPM 결과와 온셋 F1" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="합성 음원 9가지 조건의 BPM 결과와 온셋 F1" width="100%"></p>
 
 <p align="center"><img src="assets/flow.gif" alt="온셋이 나타나고, 박 격자가 깔리고, 히트 4개를 고르고, 컷이 히트보다 2프레임 앞에 놓이고, JSON이 나와요" width="88%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 가상의 16초 드럼 루프를 그냥 파형으로 본 모습, 오른쪽은 같은 소리에 `beatsnap plan`을 돌린 실제 그림과 글(BPM, 타격 지점, 고른 컷 위치)이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
 
@@ -79,11 +79,11 @@ python beatsnap.py plan out/demo.wav --png out/plan.png
 조건: 깨끗한 4분 킥, 하프타임(킥 1박·스네어 3박, 템포 옥타브 함정), 하이햇만, 백색 잡음 SNR 20·10·0 dB, 10 dB 하프타임, 트리플릿 스윙, 10 ms 타이밍 흔들림.
 
 <table><tr>
-<td width="50%"><img src="assets/fig1.png" alt="Fig. 1 실제 템포별 BPM 정답률"><br><sub><b>Fig. 1</b> 94.3 BPM 이상은 모든 템포에서 18곡 전부 맞았어요. 72.5 BPM은 0/18, 83 BPM은 4/18. 틀린 건 전부 2배예요.</sub></td>
-<td width="50%"><img src="assets/fig2.png" alt="Fig. 2 조건별 온셋 지연과 F1"><br><sub><b>Fig. 2</b> 9개 조건 모두 온셋 F1이 0.999~1.000이에요. 찾은 온셋은 실제보다 (중앙값) 5.6~8.6 ms 늦어요.</sub></td>
+<td width="50%"><img src="assets/fig1.ko.png" alt="Fig. 1 실제 템포별 BPM 정답률"><br><sub><b>Fig. 1</b> 94.3 BPM 이상은 모든 템포에서 18곡 전부 맞았어요. 72.5 BPM은 0/18, 83 BPM은 4/18. 틀린 건 전부 2배예요.</sub></td>
+<td width="50%"><img src="assets/fig2.ko.png" alt="Fig. 2 조건별 온셋 지연과 F1"><br><sub><b>Fig. 2</b> 9개 조건 모두 온셋 F1이 0.999~1.000이에요. 찾은 온셋은 실제보다 (중앙값) 5.6~8.6 ms 늦어요.</sub></td>
 </tr><tr>
-<td><img src="assets/fig3.png" alt="Fig. 3 고른 히트의 프레임 차이"><br><sub><b>Fig. 3</b> 30 fps에서 실제 온셋 프레임과 비교: 854개 같은 프레임, 154개 한 프레임 늦음, 더 이르거나 더 어긋난 건 없어요.</sub></td>
-<td><img src="assets/fig4.png" alt="Fig. 4 음원 1분당 실행 시간"><br><sub><b>Fig. 4</b> 1·2·5분 곡에서 음원 1분당 CPU 0.21~0.23초예요 (3~5회 중앙값).</sub></td>
+<td><img src="assets/fig3.ko.png" alt="Fig. 3 고른 히트의 프레임 차이"><br><sub><b>Fig. 3</b> 30 fps에서 실제 온셋 프레임과 비교: 854개 같은 프레임, 154개 한 프레임 늦음, 더 이르거나 더 어긋난 건 없어요.</sub></td>
+<td><img src="assets/fig4.ko.png" alt="Fig. 4 음원 1분당 실행 시간"><br><sub><b>Fig. 4</b> 1·2·5분 곡에서 음원 1분당 CPU 0.21~0.23초예요 (3~5회 중앙값).</sub></td>
 </tr></table>
 
 환경: AMD64 Family 25 Model 97 (Windows 11), Python 3.12.8, numpy 2.4.6, scipy 1.18.1, 2026-12-14 실행. 시간은 분석만 잰 값이고 디코딩은 빠져 있어요. 252곡 중 0.5배로 틀린 경우는 없었어요.
