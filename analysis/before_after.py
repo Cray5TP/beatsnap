@@ -14,12 +14,15 @@ W, M, PW = 1600, 20, 770  # image width, margin, panel width
 
 def font(size, mono=True, extra=None):
     if KO and not mono:
-        extra = ["malgun.ttf", "NanumGothic.ttf", "NotoSansCJK-Regular.ttc"]
+        extra = ["C:/Windows/Fonts/NotoSansKR-VF.ttf", "malgun.ttf", "NanumGothic.ttf", "NotoSansCJK-Regular.ttc"]
     names = extra or (["consola.ttf", "DejaVuSansMono.ttf", "LiberationMono-Regular.ttf", "Menlo.ttc"] if mono
              else ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf", "Helvetica.ttc"])
     for n in names:
         try:
-            return ImageFont.truetype(n, size)
+            f = ImageFont.truetype(n, size)
+            if "NotoSansKR" in n:
+                f.set_variation_by_name("Medium" if size >= 24 else "Regular")  # 가변 글꼴 기본은 Thin
+            return f
         except OSError:
             pass
     return ImageFont.load_default()
